@@ -1,0 +1,39 @@
+pipeline {
+    agent any
+
+    stages {
+        stage('Build') {
+            steps {
+                echo 'Building Maven project...'
+                sh 'mvn clean package'
+            }
+        }
+
+        stage('Docker Build') {
+            steps {
+                echo 'Building Docker image...'
+                sh 'docker build -t tg/todo-app:1.0 -f Dockerfile_ArmanEnsezhar .'
+            }
+        }
+
+        stage('Test') {
+            steps {
+                echo 'Running unit tests...'
+                sh 'mvn test'
+            }
+        }
+
+        stage('Push') {
+            when {
+                expression { return env.DOCKER_REGISTRY_CREDENTIALS != null }
+            }
+            steps {
+                echo 'Pushing Docker image...'
+                sh 'docker tag tg/todo-app:1.0 tg/todo-app:1.0'
+                sh 'docker push tg/todo-app:1.0'
+            }
+        }
+    }
+}
+
+

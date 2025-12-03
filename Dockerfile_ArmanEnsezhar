@@ -1,0 +1,12 @@
+FROM openjdk:17-jdk-alpine
+
+VOLUME /tmp
+
+# Предполагаемый артефакт Spring Boot-приложения (todo-app)
+# Этот Dockerfile никак не используется в текущей микросервисной системе,
+# его можно задействовать отдельно для лабораторной работы.
+COPY target/todo-app.jar app.jar
+
+ENTRYPOINT ["java","-jar","/app.jar"]
+
+

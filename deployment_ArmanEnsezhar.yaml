@@ -1,0 +1,21 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: todo-app-arman-ensezhar
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: todo-arman-ensezhar
+  template:
+    metadata:
+      labels:
+        app: todo-arman-ensezhar
+    spec:
+      containers:
+        - name: todo-app
+          image: tg/todo-app:1.0
+          ports:
+            - containerPort: 8080
+
+

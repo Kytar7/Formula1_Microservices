@@ -1,0 +1,39 @@
+- hosts: devops-server
+  become: yes
+
+  vars:
+    k8s_manifest_path: /opt/todo-k8s-arman-ensezhar
+
+  tasks:
+    - name: Install Docker
+      apt:
+        name: docker.io
+        state: present
+        update_cache: yes
+
+    - name: Install kubectl
+      apt:
+        name: kubectl
+        state: present
+        update_cache: yes
+
+    - name: Ensure manifest directory exists
+      file:
+        path: "{{ k8s_manifest_path }}"
+        state: directory
+        mode: "0755"
+
+    - name: Copy Kubernetes manifests
+      copy:
+        src: "{{ item }}"
+        dest: "{{ k8s_manifest_path }}/"
+      loop:
+        - deployment_ArmanEnsezhar.yaml
+        - service_ArmanEnsezhar.yaml
+        - configmap_ArmanEnsezhar.yaml
+        - secret_ArmanEnsezhar.yaml
+
+    - name: Apply Kubernetes manifests
+      command: kubectl apply -f "{{ k8s_manifest_path }}/"
+
+

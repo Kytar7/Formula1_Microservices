@@ -1,0 +1,22 @@
+version: '3'
+
+services:
+  app:
+    image: tg/todo-app:1.0
+    container_name: todo-app-arman-ensezhar
+    ports:
+      - '8080:8080'
+    depends_on:
+      - db
+
+  db:
+    image: postgres:15
+    container_name: todo-db-arman-ensezhar
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: todo
+    ports:
+      - '5432:5432'
+
+
